@@ -18,9 +18,8 @@ Updated 2026-12-04. This is the one place to see what is open. `STATUS.md` is th
 | The brain's content | `definitions/`, `facts/`, `proposed/`, `sources.yaml` |
 
 ## Suggested next three (Claude's suggestion, your call)
-1. **T-10** set up the demo repo, because the approval controls are described but not built.
-2. **T-01 and T-02** review the two new drafts so retrieval and injection work can proceed.
-3. **T-06** triage the adoption gaps; the buyer-side review rated these the biggest risk to the pilot.
+1. **T-01 and T-02** review the two new drafts so retrieval and injection work can proceed.
+2. **T-06** triage the adoption gaps; the buyer-side review rated these the biggest risk to the pilot.
 
 ## A. Decide and review (Bill)
 - [~] **T-01** Review `specs/brain-mcp.md`; confirm D-011 (hybrid retrieval).
@@ -32,7 +31,6 @@ Updated 2026-12-04. This is the one place to see what is open. `STATUS.md` is th
 - [ ] **T-07** Review the leadership brief as a whole before the session. It has grown, and the buyer-side review suggested splitting IT and security questions into their own meeting and defaulting disputed terms to "both numbers, named distinctly, plus a bridge".
 
 ## B. Build
-- [ ] **T-10** Demo repo in Bill's git account with branch protection, CODEOWNERS and CI (validator with `--main`, eval gate, attestation check, secret scanning). Check which protections the account plan supports. Real client content must live in the client's tenant (D-001). Bill sets up the account; Claude writes the config.
 - [ ] **T-11** Schema and validator: `aliases`, `summary`, alias uniqueness, unresolved links on certified pages become errors. Also: tie page id to filename, validate `interviews/` and `sources.yaml`. Claude. See `specs/brain-mcp.md` section 4.
 - [ ] **T-12** Index builder as a CI artifact. Claude; needs T-11.
 - [ ] **T-13** Brain MCP server: catalog, get-page with conflict sets, keyword search, alias router, access filter, persona tests. Claude; needs T-12 and T-03.
@@ -66,5 +64,6 @@ Updated 2026-12-04. This is the one place to see what is open. `STATUS.md` is th
 - **Ruled out:** desktop app for owners and SMEs (D-013); MongoDB as primary store (D-001).
 
 ## Recently done
+- 2026-12-04: **T-10** demo repo `bduncan2013/business-mind-demo` (public) live with ruleset on `main`: PR required, 1 approval, code owner review (author and reviewer), `validate` check required, no force push or deletion. Tested: direct push refused; reviewer auto-requested; author cannot self-approve; reviewer approval unlocks merge. Note: ruleset cost and plan limits recorded for the platform questions.
 - 2026-12-04: `specs/brain-mcp.md`, `SAFEGUARDS.md`, `evals/injection.yaml` drafted; D-011, D-012, D-013 recorded.
 - 2026-12-03: four-lens review; mechanical fixes (duplicate id, validator rules, access labels, sweep fields, credential wording, eval runner v0.2); decision log D-001 to D-010; gap loop and proactive-work specs; eval runner v0.1.
