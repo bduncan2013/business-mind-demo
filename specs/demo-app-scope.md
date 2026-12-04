@@ -18,6 +18,7 @@ A thin, client-hosted chat front end for the demo. Purpose: prove the grounding 
 - Permissions beyond sign-in.
 
 ## Design rules
+- **Render model output as plain text with safe markdown only.** No external images, no auto-loading links, no HTML. Add a content-security policy that blocks requests to other origins. This stops a poisoned page from carrying brain content out through an image or link in an answer (`SAFEGUARDS.md`).
 - Model choice lives in the client's configuration. Azure Policy can restrict which models may be deployed; the agent config names the exact deployment; the eval harness records which model answered each question, so a silent swap shows up.
 - The brain stays plain files plus MCP, so the front end is swappable.
 - Demo content is synthetic, so the full flow, including abstention, can be shown without real client data.
