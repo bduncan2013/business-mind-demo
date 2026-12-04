@@ -1,0 +1,117 @@
+{
+  "tiers": {
+    "2": {
+      "dir": "definitions",
+      "required": [
+        "id",
+        "tier",
+        "owner",
+        "source",
+        "verified_on",
+        "valid_until",
+        "status",
+        "access"
+      ],
+      "status": [
+        "draft",
+        "certified",
+        "deprecated"
+      ]
+    },
+    "3": {
+      "dir": "facts",
+      "required": [
+        "id",
+        "tier",
+        "owner",
+        "source",
+        "verified_on",
+        "valid_until",
+        "status",
+        "access"
+      ],
+      "status": [
+        "draft",
+        "certified",
+        "deprecated"
+      ]
+    },
+    "4": {
+      "dir": "proposed",
+      "required": [
+        "id",
+        "tier",
+        "claim_type",
+        "stated_by",
+        "stated_on",
+        "status",
+        "access"
+      ],
+      "status": [
+        "proposed",
+        "conflicted",
+        "rejected",
+        "pending_review"
+      ]
+    }
+  },
+  "claim_types": [
+    "definition",
+    "process",
+    "number",
+    "system",
+    "other",
+    "observation"
+  ],
+  "date_fields": [
+    "verified_on",
+    "valid_until",
+    "stated_on",
+    "implemented_on",
+    "as_of",
+    "expires_on",
+    "reviewed_on"
+  ],
+  "access": [
+    "internal",
+    "restricted"
+  ],
+  "implementation": {
+    "applies_to_tiers": [
+      "2"
+    ],
+    "optional_fields": [
+      "implemented_in",
+      "implemented_on",
+      "drift_test"
+    ],
+    "all_or_none": true,
+    "implemented_in_pattern": "^databricks:[A-Za-z0-9_]+\\.[A-Za-z0-9_]+\\.[A-Za-z0-9_]+$",
+    "requires_status": "certified"
+  },
+  "tier4_provenance": {
+    "note": "Every proposed page has exactly one provenance: interview_id (testimony) or source_run (agent sweep on behalf of an owner). Agent-opened findings carry status pending_review with the creation fields; the owner's commit adds the merge fields and sets status proposed or rejected. pending_review is allowed on a PR branch and fails when validate.py runs with --main.",
+    "decisions": [
+      "approve",
+      "reject"
+    ],
+    "reviewer_may_not_start_with": [
+      "agent",
+      "bot",
+      "sweep"
+    ],
+    "sweep_required_at_creation": [
+      "source_run",
+      "on_behalf_of",
+      "as_of",
+      "query_id",
+      "expires_on"
+    ],
+    "sweep_required_at_merge": [
+      "reviewed_by",
+      "reviewed_on",
+      "evidence_checked",
+      "decision"
+    ]
+  }
+}

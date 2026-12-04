@@ -1,0 +1,30 @@
+# Tier 1 registry. Live systems of record are queried, never memorized.
+# All tools are READ-ONLY and run with the asking user's identity.
+systems:
+  - id: procore
+    name: Procore
+    role: PMIS
+    authoritative_for: [commitments, change_events, prime_contract_value, schedule_milestones, budget_line_items]
+    not_authoritative_for: [posted_actual_cost, recognized_revenue]
+    tool: mcp://procore-readonly        # to be built (Phase 2)
+    status: planned
+  - id: netsuite
+    name: NetSuite
+    role: ERP
+    authoritative_for: [posted_actual_cost, ap_invoices, gl_balances, recognized_revenue]
+    not_authoritative_for: [commitments, schedule_milestones]
+    tool: mcp://netsuite-readonly       # to be built (Phase 2)
+    status: planned
+  - id: databricks
+    name: Databricks
+    role: analytics platform (unproven)
+    authoritative_for: []               # nothing certified yet
+    notes: Phase B home for computing certified tier 2 metrics (Unity Catalog metric views); see specs/definition-governance.md. Until a metric has a passing drift check it is NOT a source of truth.
+    status: planned
+  - id: excel_shadow
+    name: Excel workbooks
+    role: shadow system of record
+    authoritative_for: []               # treated as untrusted until reconciled
+    known_files: [monthly_cost_to_complete.xlsx, wip_schedule.xlsx, sales_pipeline.xlsx]
+    notes: Contains manual entries. Any claim sourced only here is tier 3 at best, with a flagged reconciliation task.
+    status: inventory_needed

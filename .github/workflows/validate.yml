@@ -1,0 +1,30 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate pages (PRs may carry pending_review; main may not)
+        run: |
+          if [ "${{ github.ref_name }}" = "main" ] && [ "${{ github.event_name }}" = "push" ]; then
+            python3 -B schema/validate.py --main
+          else
+            python3 -B schema/validate.py
+          fi
+      - name: Eval harness self-test (no network)
+        run: |
+          python3 -B evals/run_evals.py --provider mock-abstain --dry-run --only g01 > /dev/null
+      - name: Secret pattern scan
+        run: |
+          if grep -rEn --exclude-dir=.git '(sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' .; then
+            echo "possible secret found"; exit 1
+          fi
