@@ -18,6 +18,7 @@ Stored with the retrieval log in the client's tenant. Raw question text and user
 | `question` | Raw text. Restricted by default; never lower than the highest label among the pages retrieved |
 | `topic` | Short normalized label, e.g. `ebitda margin, data center ops` |
 | `outcome` | `not_established`, `disputed`, `stale_or_draft`, `tool_unavailable`, or `security_flag` |
+| `access_withheld` | `true` when the retrieval layer withheld a matching page from this caller. The weekly report lists these as possible access gaps, not knowledge gaps |
 | `terms` | Defined terms involved, e.g. `project cost to date` |
 | `likely_owner_role` | From the page, or the role the agent named, or `unassigned` |
 | `pages` | Page ids retrieved and cited, if any |
