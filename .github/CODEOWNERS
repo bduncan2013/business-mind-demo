@@ -1,11 +1,11 @@
 # Review rules. With branch protection "Require review from Code Owners" on,
 # these paths cannot change without the named owner's approval.
 # Demo: one account. In a client repo, replace with real owner teams (see TODO T-04, T-31).
-*                    @bduncan2013
-/definitions/        @bduncan2013
-/facts/              @bduncan2013
-/AGENT.md            @bduncan2013
-/SAFEGUARDS.md       @bduncan2013
-/schema/             @bduncan2013
-/.github/            @bduncan2013
-/evals/              @bduncan2013
+*                    @bduncan2013 @bduncan696-reviewer
+/definitions/        @bduncan2013 @bduncan696-reviewer
+/facts/              @bduncan2013 @bduncan696-reviewer
+/AGENT.md            @bduncan2013 @bduncan696-reviewer
+/SAFEGUARDS.md       @bduncan2013 @bduncan696-reviewer
+/schema/             @bduncan2013 @bduncan696-reviewer
+/.github/            @bduncan2013 @bduncan696-reviewer
+/evals/              @bduncan2013 @bduncan696-reviewer
